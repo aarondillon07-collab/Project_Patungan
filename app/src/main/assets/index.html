@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patungan · Split Bill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f2efe9, #121419);
+  --dots: light-dark(rgba(29, 36, 51, 0.07), rgba(255, 255, 255, 0.05));
+  --card: light-dark(#ffffff, #1c1f27);
+  --ink: light-dark(#1d2433, #f1f2f5);
+  --muted: light-dark(#5f6878, #a5acba);
+  --line: light-dark(#e6e2da, #2c313c);
+  --field: light-dark(#faf8f4, #161920);
+  --accent: #ff5a3c;
+  --accent-ink: #ffffff;
+  --accent-soft: light-dark(#ffe7e0, #3b221d);
+  --ok: light-dark(#0b7a4b, #4fd39a);
+  --ok-soft: light-dark(#dff5ea, #15301f);
+  --warn: light-dark(#9a5300, #ffb84d);
+  --warn-soft: light-dark(#fff1d6, #33270f);
+  --paper: #fffdf7;
+  --paper-ink: #1d2433;
+  --paper-muted: #6b7385;
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dots) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+  color: var(--ink);
+  font: 16px/1.55 "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.top {
+  background: var(--accent);
+  color: #fff;
+  padding: clamp(22px, 4vw, 36px) max(5vw, 16px) clamp(70px, 8vw, 96px);
+  position: relative;
+  overflow: hidden;
+}
+
+.top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.4px, transparent 1.5px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(90deg, transparent 35%, #000);
+  pointer-events: none;
+}
+
+.top-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ghost.solid {
+  background: #fff;
+  border-color: #fff;
+  color: var(--accent);
+}
+
+.ghost.solid:hover {
+  background: #fff3ef;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font-size: clamp(32px, 4.6vw, 50px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: 17px;
+  margin: 0 0 22px;
+  max-width: 560px;
+  opacity: 0.92;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.progress li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.14);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress li span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.progress li.done {
+  background: #fff;
+  color: var(--accent);
+}
+
+.progress li.done span {
+  background: var(--accent);
+  color: #fff;
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 30px rgba(120, 20, 0, 0.3));
+}
+
+.update {
+  position: relative;
+  z-index: 3;
+  max-width: 1180px;
+  margin: -44px auto 66px;
+  padding: 12px 12px 12px 18px;
+  width: calc(100% - 2 * max(5vw, 16px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-radius: 18px;
+  background: #1d2433;
+  color: #fff;
+  font-weight: 700;
+}
+
+.update .btn {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  min-height: 42px;
+}
+
+.layout {
+  max-width: 1180px;
+  margin: -56px auto 0;
+  padding: 0 max(5vw, 16px) 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 24px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+}
+
+.steps {
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 26px);
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.06), 0 12px 32px rgba(20, 30, 50, 0.07);
+}
+
+.step-head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.num {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 17px;
+  transform: rotate(-4deg);
+}
+
+.num.done {
+  background: var(--ok);
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 2px 0 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 3px 0 0;
+}
+
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--field);
+  font-size: 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.field:hover {
+  border-color: light-dark(#d6d1c6, #3a404c);
+}
+
+.field:focus {
+  border-color: var(--accent);
+  background: var(--card);
+  outline: none;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row .field {
+  width: auto;
+  flex: 1 1 auto;
+}
+
+.row .btn {
+  flex: none;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.btn:hover {
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px 5px 5px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  font-weight: 700;
+  animation: pop 0.25s ease;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  flex: none;
+}
+
+.x {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  flex: none;
+}
+
+.x:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.empty-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.scan {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.scan-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.scan-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.scan b {
+  display: block;
+  font-size: 16px;
+}
+
+.scan-status {
+  margin: -6px 0 16px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.scan-status.bad {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.scan-status.busy {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.scan-status.busy::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  border-top-color: transparent;
+  vertical-align: -2px;
+  animation: spin 0.8s linear infinite;
+}
+
+.items {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  background: var(--card);
+  animation: pop 0.25s ease;
+}
+
+.item.alert {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.item-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.item-head .field {
+  font-weight: 700;
+}
+
+.item-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.money {
+  position: relative;
+}
+
+.money span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.money .field {
+  padding-left: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  height: 48px;
+  background: var(--field);
+}
+
+.qty button {
+  width: 40px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 14px;
+}
+
+.qty button:hover {
+  color: var(--accent);
+}
+
+.qty span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-sum {
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.item-sum b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 0 12px 0 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.chip .avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+.chip.on {
+  color: var(--ink);
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 13%, transparent);
+}
+
+.chip.on .avatar {
+  filter: none;
+  opacity: 1;
+}
+
+.chip.all {
+  padding: 0 14px;
+}
+
+.chip.all.on {
+  --c: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.warn {
+  font-size: 13px;
+  color: var(--warn);
+  font-weight: 700;
+  margin: 0;
+}
+
+.add-item {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.charges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.charge {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.charge-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.charge-label small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.preset.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.suffix {
+  position: relative;
+}
+
+.suffix .field {
+  padding-right: 40px;
+}
+
+.suffix span {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.disc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 6px;
+}
+
+.result {
+  position: sticky;
+  top: 20px;
+}
+
+.receipt {
+  background: var(--paper);
+  color: var(--paper-ink);
+  padding: 24px 24px 38px;
+  border-radius: 8px 8px 0 0;
+  -webkit-mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% / 20px 100%;
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% / 20px 100%;
+}
+
+.result-wrap {
+  filter: drop-shadow(0 20px 34px rgba(20, 30, 50, 0.18));
+  transform: rotate(0.6deg);
+}
+
+.r-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--paper-muted);
+  margin-bottom: 10px;
+}
+
+.r-title input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--paper-ink);
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 8px;
+}
+
+.r-title input:hover,
+.r-title input:focus {
+  background: rgba(29, 36, 51, 0.06);
+  outline: none;
+}
+
+.r-date {
+  color: var(--paper-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.cut {
+  border: none;
+  border-top: 2px dashed #d9dbe1;
+  margin: 18px 0;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  padding: 3px 0;
+}
+
+.line .minus {
+  color: #0b7a4b;
+}
+
+.grand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--paper-ink);
+  color: #fff;
+}
+
+.grand span:first-child {
+  font-weight: 700;
+}
+
+.grand .mono {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #dff5ea;
+  color: #0b7a4b;
+}
+
+.status.bad {
+  background: #fff1d6;
+  color: #8a4d00;
+}
+
+.r-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.stack {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #eceae4;
+  margin-bottom: 8px;
+  gap: 2px;
+}
+
+.stack span {
+  display: block;
+  height: 100%;
+  transition: flex-grow 0.35s ease;
+}
+
+.share {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.share + .share {
+  border-top: 1px solid #efede7;
+}
+
+.share b {
+  display: block;
+  font-size: 15px;
+}
+
+.share small {
+  display: block;
+  color: var(--paper-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.share-amt {
+  text-align: right;
+}
+
+.share-amt .mono {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.share-amt small {
+  font-size: 12px;
+}
+
+.payer-row {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.payer-row select {
+  background: #fff;
+  color: var(--paper-ink);
+  border-color: #e1ded6;
+}
+
+.transfer {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  padding: 7px 0;
+}
+
+.transfer .avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.transfer .arrow {
+  color: var(--paper-muted);
+}
+
+.transfer .mono {
+  font-weight: 700;
+}
+
+.r-empty {
+  color: var(--paper-muted);
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.copy {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.copy svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sample {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  margin: 16px 0 0;
+}
+
+.bar {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: #1d2433;
+  color: #fff;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 50;
+  max-width: calc(100% - 32px);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.toast button {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link.center {
+  align-self: center;
+  font-size: 14px;
+  padding: 8px;
+}
+
+body.lock {
+  overflow: hidden;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 20, 30, 0.45);
+  animation: fade 0.2s ease;
+}
+
+.sheet-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100%);
+  background: var(--bg);
+  padding: 22px clamp(16px, 4vw, 24px) 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.22);
+  animation: slide 0.25s ease;
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hist {
+  display: grid;
+  gap: 10px;
+}
+
+.hist-item {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.hist-item.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.hist-open {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 14px 16px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.hist-open:hover {
+  background: var(--field);
+}
+
+.hist-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hist-top b {
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tag.soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hist-open small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hist-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.avatars {
+  display: flex;
+  padding-left: 6px;
+}
+
+.avatars .avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 10px;
+  margin-left: -6px;
+  border: 2px solid var(--card);
+}
+
+.avatars .more {
+  background: var(--muted);
+}
+
+.hist-bottom .mono {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hist-actions {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+
+.hist-actions button {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hist-actions button + button {
+  border-left: 1px solid var(--line);
+}
+
+.hist-actions button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person,
+  .item,
+  .sheet-panel,
+  .sheet-backdrop,
+  .scan-status.busy::before {
+    animation: none;
+  }
+
+  .toast,
+  .stack span {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .art-wrap {
+    display: none;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .result {
+    position: static;
+  }
+
+  .result-wrap {
+    transform: none;
+  }
+
+  .bar {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 20;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #1d2433;
+    color: #fff;
+    border-radius: 18px;
+    padding: 10px 10px 10px 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .bar.hide {
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bar small {
+    display: block;
+    opacity: 0.7;
+    font-size: 12px;
+  }
+
+  .bar b {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px;
+  }
+
+  .bar a {
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+  }
+
+  .toast {
+    bottom: 92px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lead {
+    font-size: 15px;
+  }
+
+  .progress li {
+    font-size: 13px;
+    padding-right: 12px;
+  }
+
+  .item-mid {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .item-sum {
+    grid-column: 1 / -1;
+    text-align: left;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  .item-sum b {
+    display: inline;
+  }
+
+  .charges {
+    grid-template-columns: 1fr;
+  }
+
+  .scan {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .scan-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .scan .btn {
+    grid-column: 1 / -1;
+  }
+
+  .receipt {
+    padding: 22px 18px 36px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <div class="nav">
+        <span class="brand"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z" fill="#ff5a3c"/><path d="M9 8h6M9 12h6M9 16h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Patungan</span>
+        <div class="top-actions">
+          <button class="ghost solid" type="button" id="installBtn" hidden>Pasang aplikasi</button>
+          <button class="ghost" type="button" data-action="history">Riwayat <span class="count" id="histCount" hidden>0</span></button>
+          <button class="ghost" type="button" data-action="new-bill">+ Tagihan baru</button>
+        </div>
+      </div>
+      <h1>Bagi struk makan bareng, adil sampai rupiah terakhir.</h1>
+      <p class="lead">Masukkan pesanan, tandai siapa makan apa, lalu kirim hasilnya ke grup. Pajak dan servis dibagi sesuai porsi masing-masing.</p>
+      <ol class="progress" id="progress"></ol>
+    </div>
+    <div class="art-wrap" aria-hidden="true">
+      <svg class="art" viewBox="0 0 300 260">
+        <g transform="rotate(-7 150 130)">
+          <path d="M70 20h150v200l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8z" fill="#fffdf7"/>
+          <rect x="92" y="42" width="78" height="10" rx="5" fill="#1d2433"/>
+          <rect x="92" y="62" width="50" height="7" rx="3.5" fill="#d9dbe1"/>
+          <g fill="#d9dbe1">
+            <rect x="92" y="90" width="64" height="7" rx="3.5"/>
+            <rect x="92" y="108" width="52" height="7" rx="3.5"/>
+            <rect x="92" y="126" width="70" height="7" rx="3.5"/>
+          </g>
+          <g fill="#1d2433">
+            <rect x="172" y="90" width="28" height="7" rx="3.5"/>
+            <rect x="178" y="108" width="22" height="7" rx="3.5"/>
+            <rect x="168" y="126" width="32" height="7" rx="3.5"/>
+          </g>
+          <path d="M92 150h108" stroke="#d9dbe1" stroke-width="2" stroke-dasharray="5 5"/>
+          <rect x="92" y="164" width="108" height="14" rx="7" fill="#eceae4"/>
+          <rect x="92" y="164" width="40" height="14" rx="7" fill="#ff5a3c"/>
+          <rect x="134" y="164" width="30" height="14" fill="#2f6fed"/>
+          <rect x="166" y="164" width="34" height="14" rx="7" fill="#0e9f6e"/>
+        </g>
+        <g>
+          <circle cx="56" cy="186" r="28" fill="#2f6fed" stroke="#fff" stroke-width="5"/>
+          <text x="56" y="194" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">R</text>
+          <circle cx="250" cy="70" r="26" fill="#0e9f6e" stroke="#fff" stroke-width="5"/>
+          <text x="250" y="78" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">S</text>
+          <circle cx="244" cy="204" r="30" fill="#1d2433" stroke="#fff" stroke-width="5"/>
+          <text x="244" y="211" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">Rp</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="update" id="update" hidden>
+  <span>Versi baru Patungan sudah tersedia.</span>
+  <a class="btn" id="updateLink" href="#" rel="noopener">Unduh update</a>
+</div>
+
+<main class="layout">
+  <div class="steps">
+    <section class="card" aria-labelledby="s1">
+      <div class="step-head">
+        <span class="num" id="n1">1</span>
+        <div>
+          <h2 id="s1">Siapa saja yang ikut?</h2>
+          <p class="hint">Ketik nama, lalu tekan Enter.</p>
+        </div>
+      </div>
+      <form class="row" id="personForm">
+        <input class="field" id="personName" placeholder="Contoh: Dina" maxlength="24" autocomplete="off" aria-label="Nama orang">
+        <button class="btn" type="submit">Tambah</button>
+      </form>
+      <div class="people" id="people"></div>
+    </section>
+
+    <section class="card" aria-labelledby="s2">
+      <div class="step-head">
+        <span class="num" id="n2">2</span>
+        <div>
+          <h2 id="s2">Apa saja pesanannya?</h2>
+          <p class="hint">Isi harga per porsi, lalu klik nama orang yang ikut makan. Kalau dimakan bareng, harganya dibagi rata.</p>
+        </div>
+      </div>
+      <div class="scan" id="scan" hidden>
+        <span class="scan-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span>
+        <div>
+          <b>Tinggal foto struknya</b>
+          <p class="hint">Claude membaca pesanan, harga, diskon, servis, dan pajak, lalu mengisinya otomatis.</p>
+        </div>
+        <button class="btn" type="button" data-action="scan" id="scanBtn">Foto struk</button>
+        <input type="file" id="scanInput" accept="image/*" hidden>
+      </div>
+      <p class="scan-status" id="scanStatus" hidden></p>
+      <div class="items" id="items"></div>
+      <button class="btn soft add-item" type="button" data-action="add-item">+ Tambah pesanan manual</button>
+    </section>
+
+    <section class="card" aria-labelledby="s3">
+      <div class="step-head">
+        <span class="num" id="n3">3</span>
+        <div>
+          <h2 id="s3">Pajak, servis, dan diskon</h2>
+          <p class="hint">Lihat bagian bawah struk. Semuanya otomatis dibagi sesuai porsi makan.</p>
+        </div>
+      </div>
+      <div class="charges">
+        <div class="charge">
+          <span class="charge-label">Biaya layanan <small>(service)</small></span>
+          <div class="presets" data-preset="service"></div>
+          <span class="suffix"><input class="field" id="service" inputmode="decimal" autocomplete="off" aria-label="Biaya layanan dalam persen"><span>%</span></span>
+        </div>
+        <div class="charge">
+          <span class="charge-label">Pajak <small>(PB1/PPN)</small></span>
+          <div class="presets" data-preset="tax"></div>
+          <span class="suffix"><input class="field" id="tax" inputmode="decimal" autocomplete="off" aria-label="Pajak dalam persen"><span>%</span></span>
+        </div>
+        <label class="charge">
+          <span class="charge-label">Diskon <small>(promo, voucher)</small></span>
+          <span class="disc">
+            <input class="field" id="discount" inputmode="numeric" autocomplete="off" placeholder="0">
+            <select class="field" id="discountType" aria-label="Jenis diskon">
+              <option value="amount">Rp</option>
+              <option value="pct">%</option>
+            </select>
+          </span>
+        </label>
+        <label class="charge">
+          <span class="charge-label">Biaya lain <small>(ongkir, parkir; dibagi rata)</small></span>
+          <span class="money"><span>Rp</span><input class="field" id="other" inputmode="numeric" autocomplete="off" placeholder="0"></span>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <aside class="result" id="hasil" aria-label="Hasil pembagian">
+    <div class="result-wrap"><div class="receipt" id="receipt"></div></div>
+    <p class="sample"><span id="sampleText"></span> <button class="link" type="button" data-action="history">Lihat riwayat</button></p>
+  </aside>
+</main>
+
+<div class="bar" id="bar">
+  <div><small>Total tagihan</small><b id="barTotal">Rp 0</b></div>
+  <a class="btn" href="#hasil">Lihat hasil</a>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-action="close-history"></div>
+  <aside class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="hTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="hTitle">Riwayat tagihan</h2>
+        <p class="hint" id="syncNote"></p>
+      </div>
+      <button class="x" type="button" data-action="close-history" aria-label="Tutup riwayat">×</button>
+    </div>
+    <div class="row">
+      <input class="field" id="historySearch" type="search" placeholder="Cari judul atau nama orang" autocomplete="off" aria-label="Cari riwayat">
+      <button class="btn" type="button" data-action="new-bill">+ Baru</button>
+    </div>
+    <div class="hist" id="hist"></div>
+    <button class="link center" type="button" data-action="example">Tambah tagihan contoh</button>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastBtn" hidden>Batal</button></div>
+
+<script>
+{
+const KEY = "patungan-v2"
+const OLD_KEY = "patungan-v1"
+const COLORS = ["#ff5a3c", "#2f6fed", "#0e9f6e", "#9b51e0", "#e8a400", "#e0457b", "#0aa2c0", "#6b7385"]
+const PRESETS = { service: [0, 5, 10], tax: [0, 10, 11] }
+const $ = s => document.querySelector(s)
+const uid = () => Math.random().toString(36).slice(2, 10)
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]))
+const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID")
+const digits = v => Number(String(v).replace(/\D/g, "")) || 0
+const decimal = v => Math.max(0, Math.min(100, Number(String(v).replace(",", ".").replace(/[^\d.]/g, "")) || 0))
+const thousands = n => n ? Math.round(n).toLocaleString("id-ID") : ""
+const initials = name => name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "?"
+const FRACTIONS = { 2: "½", 3: "⅓", 4: "¼" }
+const shortDate = ms => new Date(ms).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+const longDate = ms => new Date(ms).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+
+function example() {
+  const p = ["Dina", "Raka", "Sari", "Bima"].map((name, i) => ({ id: uid(), name, color: COLORS[i] }))
+  const all = p.map(x => x.id)
+  const now = Date.now()
+  return {
+    id: uid(),
+    createdAt: now,
+    updatedAt: now,
+    sample: true,
+    title: "Makan malam seafood",
+    people: p,
+    items: [
+      { id: uid(), name: "Kepiting saus padang", price: 185000, qty: 1, who: all },
+      { id: uid(), name: "Nasi goreng seafood", price: 38000, qty: 1, who: [p[0].id] },
+      { id: uid(), name: "Cumi goreng tepung", price: 52000, qty: 1, who: [p[1].id, p[2].id] },
+      { id: uid(), name: "Kangkung belacan", price: 24000, qty: 1, who: all },
+      { id: uid(), name: "Es teh manis", price: 8000, qty: 3, who: [p[0].id, p[1].id, p[3].id] },
+      { id: uid(), name: "Jus alpukat", price: 22000, qty: 1, who: [p[2].id] }
+    ],
+    discount: { type: "amount", value: 20000 },
+    service: 5,
+    tax: 10,
+    other: 6000,
+    payer: p[0].id
+  }
+}
+
+function blank() {
+  const now = Date.now()
+  return {
+    id: uid(),
+    createdAt: now,
+    updatedAt: now,
+    sample: false,
+    title: "Tagihan " + new Date(now).toLocaleDateString("id-ID", { day: "numeric", month: "short" }),
+    people: [],
+    items: [],
+    discount: { type: "amount", value: 0 },
+    service: 0,
+    tax: 0,
+    other: 0,
+    payer: ""
+  }
+}
+
+function normalizeBill(b) {
+  if (!b || typeof b !== "object" || !Array.isArray(b.people) || !Array.isArray(b.items)) return null
+  const now = Date.now()
+  const num = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || 0))
+  return {
+    id: /^[a-z0-9]{4,24}$/i.test(String(b.id || "")) ? String(b.id) : uid(),
+    createdAt: Number(b.createdAt) || now,
+    updatedAt: Number(b.updatedAt) || now,
+    sample: b.sample === true,
+    title: String(b.title || "Tagihan").slice(0, 40),
+    people: b.people.filter(p => p && p.id).slice(0, 30).map(p => ({
+      id: String(p.id).slice(0, 24),
+      name: String(p.name || "?").slice(0, 24),
+      color: /^#[0-9a-f]{6}$/i.test(String(p.color)) ? p.color : COLORS[7]
+    })),
+    items: b.items.filter(it => it && it.id).slice(0, 100).map(it => ({
+      id: String(it.id).slice(0, 24),
+      name: String(it.name || "").slice(0, 60),
+      price: num(it.price, 0, 1e10),
+      qty: Math.round(num(it.qty, 1, 99)),
+      who: Array.isArray(it.who) ? it.who.map(String) : []
+    })),
+    discount: { type: b.discount && b.discount.type === "pct" ? "pct" : "amount", value: num(b.discount && b.discount.value, 0, 1e10) },
+    service: num(b.service, 0, 100),
+    tax: num(b.tax, 0, 100),
+    other: num(b.other, 0, 1e10),
+    payer: String(b.payer || "")
+  }
+}
+
+function loadLocal() {
+  let data = null
+  try {
+    data = JSON.parse(localStorage.getItem(KEY))
+  } catch {}
+  const bills = {}
+  if (data && data.bills && typeof data.bills === "object") {
+    for (const b of Object.values(data.bills)) {
+      const n = normalizeBill(b)
+      if (n) bills[n.id] = n
+    }
+  }
+  let old = null
+  try {
+    old = JSON.parse(localStorage.getItem(OLD_KEY))
+  } catch {}
+  const migrated = old && old.sample !== true ? normalizeBill(old) : null
+  if (migrated) {
+    for (const b of Object.values(bills)) {
+      if (b.sample) delete bills[b.id]
+    }
+    bills[migrated.id] = migrated
+    if (data) data.currentId = migrated.id
+  }
+  try {
+    localStorage.removeItem(OLD_KEY)
+  } catch {}
+  const newest = Object.values(bills).sort((a, b) => b.updatedAt - a.updatedAt)[0]
+  let currentId = data && bills[data.currentId] ? data.currentId : newest && newest.id
+  if (!currentId) {
+    const ex = example()
+    bills[ex.id] = ex
+    currentId = ex.id
+  }
+  return { currentId, bills }
+}
+
+let store = loadLocal()
+let state = store.bills[store.currentId]
+let undoFn = null
+let toastTimer = null
+let syncMode = "local"
+
+function persist() {
+  store.currentId = state.id
+  try {
+    localStorage.setItem(KEY, JSON.stringify(store))
+  } catch {}
+}
+
+function save() {
+  state.updatedAt = Date.now()
+  store.bills[state.id] = state
+  persist()
+  queueCloud(state.id)
+  renderHistoryButton()
+  if (!$("#sheet").hidden) renderHistory()
+}
+
+function compute(bill = state) {
+  const ids = bill.people.map(p => p.id)
+  const sub = Object.fromEntries(ids.map(id => [id, 0]))
+  const lines = Object.fromEntries(ids.map(id => [id, []]))
+  let subtotal = 0
+  let unassigned = 0
+  let priced = 0
+  for (const it of bill.items) {
+    const amount = it.price * it.qty
+    if (!amount) continue
+    priced++
+    const who = it.who.filter(id => ids.includes(id))
+    if (!who.length) {
+      unassigned++
+      continue
+    }
+    subtotal += amount
+    for (const id of who) {
+      sub[id] += amount / who.length
+      const name = it.name || "Tanpa nama"
+      const portion = it.qty / who.length
+      lines[id].push(Number.isInteger(portion)
+        ? `${portion > 1 ? portion + "× " : ""}${name}`
+        : it.qty === 1 ? `${FRACTIONS[who.length] || "1/" + who.length} ${name}` : `${it.qty}× ${name} (bagi ${who.length})`)
+    }
+  }
+  const discount = bill.discount.type === "pct" ? subtotal * Math.min(100, bill.discount.value) / 100 : Math.min(bill.discount.value, subtotal)
+  const after = subtotal - discount
+  const service = after * bill.service / 100
+  const tax = (after + service) * bill.tax / 100
+  const other = ids.length ? bill.other : 0
+  const total = Math.round(after + service + tax + other)
+  const exact = ids.map(id => {
+    const own = sub[id] - (subtotal ? discount * sub[id] / subtotal : 0)
+    return own * (1 + bill.service / 100) * (1 + bill.tax / 100) + other / ids.length
+  })
+  const floors = exact.map(Math.floor)
+  let rest = total - floors.reduce((a, b) => a + b, 0)
+  const order = exact.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0])
+  for (const [, i] of order) {
+    if (rest <= 0) break
+    floors[i]++
+    rest--
+  }
+  return {
+    subtotal, discount, service, tax, other, total, unassigned, priced,
+    per: bill.people.map((p, i) => ({ p, amount: floors[i] || 0, lines: lines[p.id] }))
+  }
+}
+
+function avatar(p) {
+  return `<span class="avatar" style="background:${p.color}">${esc(initials(p.name))}</span>`
+}
+
+function syncText() {
+  return {
+    local: "Tersimpan otomatis di perangkat ini.",
+    loading: "Menyambungkan ke akun Claude…",
+    slow: "Akun Claude belum terjangkau. Sementara tersimpan di perangkat ini.",
+    cloud: "Tersimpan otomatis di akun Claude-mu, bisa dibuka dari perangkat lain.",
+    error: "Belum tersimpan ke akun Claude, tapi aman di perangkat ini."
+  }[syncMode]
+}
+
+function setSync(mode) {
+  syncMode = mode
+  $("#syncNote").textContent = syncText()
+  renderFootnote()
+}
+
+function renderFootnote() {
+  $("#sampleText").textContent = state.sample ? "Ini data contoh. Tekan “Tagihan baru” untuk mengisi tagihanmu sendiri." : syncText()
+}
+
+function renderHistoryButton() {
+  const n = Object.values(store.bills).filter(b => !b.sample).length
+  $("#histCount").textContent = n
+  $("#histCount").hidden = n === 0
+}
+
+function renderProgress() {
+  const r = compute()
+  const s1 = state.people.length >= 2
+  const s2 = r.priced > 0 && r.unassigned === 0
+  const steps = [
+    [s1, s1 ? `${state.people.length} orang` : "Tambah orang"],
+    [s2, s2 ? `${r.priced} pesanan` : r.unassigned ? `${r.unassigned} belum ditandai` : "Isi pesanan"],
+    [s1 && s2, s1 && s2 ? "Siap dibagikan" : "Lihat hasil"]
+  ]
+  $("#progress").innerHTML = steps.map(([done, text], i) => `<li class="${done ? "done" : ""}"><span>${done ? "✓" : i + 1}</span>${esc(text)}</li>`).join("")
+  $("#n1").className = "num" + (s1 ? " done" : "")
+  $("#n1").textContent = s1 ? "✓" : "1"
+  $("#n2").className = "num" + (s2 ? " done" : "")
+  $("#n2").textContent = s2 ? "✓" : "2"
+}
+
+function renderPeople() {
+  $("#people").innerHTML = state.people.length
+    ? state.people.map(p => `<span class="person">${avatar(p)}${esc(p.name)}<button class="x" type="button" data-action="del-person" data-id="${esc(p.id)}" aria-label="Hapus ${esc(p.name)}">×</button></span>`).join("")
+    : `<p class="empty-note">Belum ada orang. Tambahkan minimal dua.</p>`
+}
+
+function perText(it) {
+  const on = state.people.filter(p => it.who.includes(p.id))
+  const amount = it.price * it.qty
+  return on.length > 1 && amount ? `<span>${rp(amount / on.length)} per orang</span>` : on.length === 1 && amount ? `<span>untuk ${esc(on[0].name)}</span>` : ""
+}
+
+function itemHTML(it) {
+  const on = state.people.filter(p => it.who.includes(p.id))
+  const allOn = state.people.length > 0 && on.length === state.people.length
+  const chips = state.people.map(p => {
+    const sel = it.who.includes(p.id)
+    return `<button type="button" class="chip${sel ? " on" : ""}" style="--c:${p.color}" data-action="toggle" data-id="${esc(it.id)}" data-person="${esc(p.id)}" aria-pressed="${sel}">${avatar(p)}${esc(p.name)}</button>`
+  }).join("")
+  const alert = !on.length && it.price && state.people.length
+  return `
+    <div class="item${alert ? " alert" : ""}" data-item="${esc(it.id)}">
+      <div class="item-head">
+        <input class="field name" data-field="name" data-id="${esc(it.id)}" value="${esc(it.name)}" placeholder="Nama pesanan" aria-label="Nama pesanan" autocomplete="off">
+        <button class="x" type="button" data-action="del-item" data-id="${esc(it.id)}" aria-label="Hapus pesanan">×</button>
+      </div>
+      <div class="item-mid">
+        <span class="money"><span>Rp</span><input class="field" data-field="price" data-id="${esc(it.id)}" value="${thousands(it.price)}" placeholder="0" inputmode="numeric" aria-label="Harga per porsi" autocomplete="off"></span>
+        <div class="qty" aria-label="Jumlah">
+          <button type="button" data-action="qty" data-id="${esc(it.id)}" data-step="-1" aria-label="Kurangi">−</button>
+          <span>${it.qty}</span>
+          <button type="button" data-action="qty" data-id="${esc(it.id)}" data-step="1" aria-label="Tambah">+</button>
+        </div>
+        <div class="item-sum" data-sum="${esc(it.id)}"><b>${rp(it.price * it.qty)}</b>${perText(it)}</div>
+      </div>
+      ${state.people.length ? `<div class="who"><button type="button" class="chip all${allOn ? " on" : ""}" data-action="all" data-id="${esc(it.id)}">Semua</button>${chips}</div>` : ""}
+      ${alert ? `<p class="warn">Belum ada yang ditandai, jadi pesanan ini belum dihitung.</p>` : ""}
+    </div>`
+}
+
+function renderItems() {
+  $("#items").innerHTML = state.items.length ? state.items.map(itemHTML).join("") : `<p class="empty-note">Belum ada pesanan. Foto struknya atau tambah manual.</p>`
+}
+
+function renderCharges() {
+  $("#discount").value = state.discount.type === "pct" ? (state.discount.value || "") : thousands(state.discount.value)
+  $("#discountType").value = state.discount.type
+  $("#service").value = state.service || ""
+  $("#tax").value = state.tax || ""
+  $("#other").value = thousands(state.other)
+  renderPresets()
+}
+
+function renderPresets() {
+  for (const key of ["service", "tax"]) {
+    document.querySelector(`[data-preset="${key}"]`).innerHTML = PRESETS[key].map(v => `<button type="button" class="preset${state[key] === v ? " on" : ""}" data-action="preset" data-key="${key}" data-value="${v}">${v ? v + "%" : "Tidak ada"}</button>`).join("")
+  }
+}
+
+function renderReceipt() {
+  const r = compute()
+  const payer = state.people.find(p => p.id === state.payer) || state.people[0]
+  const charges = [
+    ["Subtotal", r.subtotal, ""],
+    r.discount ? [`Diskon${state.discount.type === "pct" ? " " + state.discount.value + "%" : ""}`, -r.discount, "minus"] : null,
+    r.service ? [`Layanan ${state.service}%`, r.service, ""] : null,
+    r.tax ? [`Pajak ${state.tax}%`, r.tax, ""] : null,
+    r.other ? ["Biaya lain", r.other, ""] : null
+  ].filter(Boolean)
+  const transfers = payer ? r.per.filter(x => x.p.id !== payer.id && x.amount > 0) : []
+  const status = !r.priced ? "" : r.unassigned ? `<span class="status bad">${r.unassigned} pesanan belum ditandai</span>` : `<span class="status">✓ Semua terbagi</span>`
+  const stack = r.total ? `<div class="stack">${r.per.filter(x => x.amount > 0).map(x => `<span style="flex-grow:${x.amount};background:${x.p.color}" title="${esc(x.p.name)}: ${rp(x.amount)}"></span>`).join("")}</div>` : ""
+  $("#receipt").innerHTML = `
+    <div class="r-brand"><span>PATUNGAN</span>${status}</div>
+    <p class="r-title"><input id="title" value="${esc(state.title)}" maxlength="40" aria-label="Nama acara"></p>
+    <p class="r-date">${esc(longDate(state.createdAt))}</p>
+    <hr class="cut">
+    ${charges.map(([l, v, c]) => `<div class="line"><span>${esc(l)}</span><span class="mono ${c}">${v < 0 ? "−" : ""}${rp(Math.abs(v))}</span></div>`).join("")}
+    <div class="grand"><span>Total</span><span class="mono">${rp(r.total)}</span></div>
+    <hr class="cut">
+    <p class="r-head"><span>Bagian masing-masing</span></p>
+    ${stack}
+    ${r.per.length ? r.per.map(x => `<div class="share">${avatar(x.p)}<div><b>${esc(x.p.name)}</b><small>${x.lines.length ? esc(x.lines.join(", ")) : "Tidak ada pesanan"}</small></div><div class="share-amt"><span class="mono">${rp(x.amount)}</span><small>${r.total ? Math.round(x.amount / r.total * 100) : 0}%</small></div></div>`).join("") : `<p class="r-empty">Tambahkan orang di langkah 1.</p>`}
+    ${state.people.length > 1 ? `
+      <hr class="cut">
+      <label class="payer-row">Siapa yang bayar ke kasir?
+        <select class="field" id="payer">${state.people.map(p => `<option value="${esc(p.id)}"${payer && p.id === payer.id ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>
+      </label>
+      <p class="r-head" style="margin-top:16px"><span>Yang perlu transfer ke ${esc(payer.name)}</span></p>
+      ${transfers.length ? transfers.map(x => `<div class="transfer">${avatar(x.p)}<span class="arrow">→</span><span>${esc(x.p.name)} ke ${esc(payer.name)}</span><span class="mono">${rp(x.amount)}</span></div>`).join("") : `<p class="r-empty">Tidak ada yang perlu transfer.</p>`}
+    ` : ""}
+    <button class="btn copy" type="button" data-action="copy"${r.total ? "" : " disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${window.PatunganAndroid ? "Bagikan ke WhatsApp" : "Salin untuk WhatsApp"}</button>`
+  $("#barTotal").textContent = rp(r.total)
+  renderFootnote()
+  renderProgress()
+}
+
+function renderHistory() {
+  const q = $("#historySearch").value.trim().toLowerCase()
+  const list = Object.values(store.bills)
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .filter(b => !q || b.title.toLowerCase().includes(q) || b.people.some(p => p.name.toLowerCase().includes(q)))
+  $("#hist").innerHTML = list.length ? list.map(b => {
+    const r = compute(b)
+    const shown = b.people.slice(0, 5).map(avatar).join("")
+    const more = b.people.length > 5 ? `<span class="avatar more">+${b.people.length - 5}</span>` : ""
+    const tag = b.id === state.id ? `<span class="tag">Sedang dibuka</span>` : b.sample ? `<span class="tag soft">Contoh</span>` : ""
+    return `
+      <article class="hist-item${b.id === state.id ? " current" : ""}">
+        <button class="hist-open" type="button" data-action="open-bill" data-id="${esc(b.id)}">
+          <span class="hist-top"><b>${esc(b.title || "Tanpa judul")}</b>${tag}</span>
+          <small>${esc(shortDate(b.createdAt))} · ${b.people.length} orang · ${b.items.length} pesanan</small>
+          <span class="hist-bottom"><span class="avatars">${shown}${more}</span><span class="mono">${rp(r.total)}</span></span>
+        </button>
+        <div class="hist-actions">
+          <button type="button" data-action="dup-bill" data-id="${esc(b.id)}">Duplikat</button>
+          <button type="button" data-action="del-bill" data-id="${esc(b.id)}">Hapus</button>
+        </div>
+      </article>`
+  }).join("") : `<p class="empty-note">${q ? "Tidak ada tagihan yang cocok." : "Belum ada riwayat."}</p>`
+}
+
+function updateItemSum(it) {
+  const box = document.querySelector(`[data-sum="${it.id}"]`)
+  if (box) box.innerHTML = `<b>${rp(it.price * it.qty)}</b>${perText(it)}`
+}
+
+function renderAll() {
+  renderPeople()
+  renderItems()
+  renderCharges()
+  renderReceipt()
+  renderHistoryButton()
+}
+
+function changed(structural) {
+  state.sample = false
+  save()
+  if (structural) {
+    renderPeople()
+    renderItems()
+  }
+  renderReceipt()
+}
+
+function toast(text, undo) {
+  undoFn = undo || null
+  $("#toastText").textContent = text
+  $("#toastBtn").hidden = !undo
+  $("#toast").classList.add("show")
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => {
+    $("#toast").classList.remove("show")
+    undoFn = null
+  }, undo ? 5000 : 2600)
+}
+
+function snapshot(label) {
+  const copy = JSON.stringify(state)
+  toast(label, () => {
+    const b = normalizeBill(JSON.parse(copy))
+    store.bills[b.id] = b
+    state = b
+    save()
+    renderAll()
+  })
+}
+
+function openBill(id) {
+  if (!store.bills[id]) return
+  state = store.bills[id]
+  persist()
+  renderAll()
+  closeHistory()
+  window.scrollTo({ top: 0, behavior: "smooth" })
+}
+
+function addBill(b, message) {
+  store.bills[b.id] = b
+  state = b
+  save()
+  renderAll()
+  closeHistory()
+  window.scrollTo({ top: 0, behavior: "smooth" })
+  if (message) toast(message)
+}
+
+function duplicateBill(id) {
+  const src = store.bills[id]
+  if (!src) return
+  const copy = normalizeBill(JSON.parse(JSON.stringify(src)))
+  const now = Date.now()
+  copy.id = uid()
+  copy.createdAt = now
+  copy.updatedAt = now
+  copy.sample = false
+  copy.title = (src.title + " (salinan)").slice(0, 40)
+  addBill(copy, "Tagihan diduplikat. Kamu sedang mengedit salinannya.")
+}
+
+function deleteBill(id) {
+  const b = store.bills[id]
+  if (!b) return
+  delete store.bills[id]
+  queueCloud(id)
+  if (state.id === id) {
+    const next = Object.values(store.bills).sort((x, y) => y.updatedAt - x.updatedAt)[0]
+    state = next || blank()
+    store.bills[state.id] = state
+  }
+  persist()
+  renderAll()
+  renderHistory()
+  toast(`“${b.title}” dihapus`, () => {
+    store.bills[b.id] = b
+    queueCloud(b.id)
+    persist()
+    renderHistoryButton()
+    renderHistory()
+  })
+}
+
+function openHistory() {
+  renderHistory()
+  $("#syncNote").textContent = syncText()
+  $("#sheet").hidden = false
+  document.body.classList.add("lock")
+  setTimeout(() => $("#historySearch").focus(), 60)
+}
+
+function closeHistory() {
+  if ($("#sheet").hidden) return
+  $("#sheet").hidden = true
+  document.body.classList.remove("lock")
+}
+
+function summaryText() {
+  const r = compute()
+  const payer = state.people.find(p => p.id === state.payer) || state.people[0]
+  const lines = [`*${state.title}*`, `Total: ${rp(r.total)}`, "", ...r.per.map(x => `${x.p.name}: ${rp(x.amount)}`)]
+  if (payer && state.people.length > 1) {
+    const t = r.per.filter(x => x.p.id !== payer.id && x.amount > 0)
+    if (t.length) lines.push("", `Transfer ke ${payer.name}:`, ...t.map(x => `- ${x.p.name}: ${rp(x.amount)}`))
+  }
+  lines.push("", "Dihitung dengan Patungan")
+  return lines.join("\n")
+}
+
+let cloudCol = null
+let cloudStarted = false
+let cloudWarned = false
+const cloudTimers = {}
+const cloudBusy = {}
+const cloudAgain = {}
+
+function queueCloud(id) {
+  if (!cloudCol) return
+  const b = store.bills[id]
+  if (b && b.sample) return
+  clearTimeout(cloudTimers[id])
+  cloudTimers[id] = setTimeout(() => flushCloud(id), 900)
+}
+
+async function flushCloud(id) {
+  if (!cloudCol) return
+  if (cloudBusy[id]) {
+    cloudAgain[id] = true
+    return
+  }
+  cloudBusy[id] = true
+  try {
+    const b = store.bills[id]
+    const ref = cloudCol.doc(id)
+    if (b) await ref.set(JSON.parse(JSON.stringify(b)))
+    else await ref.delete()
+    if (syncMode !== "cloud") setSync("cloud")
+  } catch {
+    setSync("error")
+    if (!cloudWarned) {
+      cloudWarned = true
+      toast("Gagal menyimpan ke akun Claude. Tagihan tetap aman di perangkat ini.")
+    }
+  } finally {
+    cloudBusy[id] = false
+    if (cloudAgain[id]) {
+      cloudAgain[id] = false
+      flushCloud(id)
+    }
+  }
+}
+
+async function initCloud() {
+  if (cloudStarted || !window.claude || typeof window.claude.use !== "function") return
+  cloudStarted = true
+  try {
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")])
+    if (!db || !user) return
+    const userId = await user.id()
+    if (!userId) return
+    const col = db.collection("data/users/" + userId)
+    setSync("loading")
+    const slow = setTimeout(() => setSync("slow"), 10000)
+    const snap = await col.get()
+    clearTimeout(slow)
+    const remote = new Map()
+    for (const d of snap.docs) {
+      const b = normalizeBill(d.data())
+      if (b && b.id === d.id) remote.set(b.id, b)
+    }
+    for (const [id, b] of remote) {
+      const local = store.bills[id]
+      if (!local || local.updatedAt < b.updatedAt) store.bills[id] = b
+    }
+    if (state.sample && remote.size) {
+      delete store.bills[state.id]
+      state = [...remote.values()].sort((x, y) => y.updatedAt - x.updatedAt)[0]
+    } else {
+      state = store.bills[state.id] || state
+    }
+    cloudCol = col
+    for (const b of Object.values(store.bills)) {
+      const r = remote.get(b.id)
+      if (!r || r.updatedAt < b.updatedAt) queueCloud(b.id)
+    }
+    persist()
+    renderAll()
+    setSync("cloud")
+  } catch {
+    setSync("local")
+  }
+}
+
+$("#personForm").addEventListener("submit", e => {
+  e.preventDefault()
+  const name = $("#personName").value.trim()
+  if (!name) return
+  const used = state.people.map(p => p.color)
+  const color = COLORS.find(c => !used.includes(c)) || COLORS[state.people.length % COLORS.length]
+  const person = { id: uid(), name, color }
+  state.people.push(person)
+  for (const it of state.items) {
+    if (state.people.slice(0, -1).every(p => it.who.includes(p.id))) it.who.push(person.id)
+  }
+  if (!state.payer) state.payer = person.id
+  $("#personName").value = ""
+  changed(true)
+})
+
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-action]")
+  if (!el) return
+  const act = el.dataset.action
+  const it = state.items.find(x => x.id === el.dataset.id)
+  if (act === "history") {
+    openHistory()
+  } else if (act === "close-history") {
+    closeHistory()
+  } else if (act === "new-bill") {
+    addBill(blank(), "Tagihan baru dibuat. Yang sebelumnya tersimpan di Riwayat.")
+    $("#personName").focus()
+  } else if (act === "example") {
+    addBill(example(), "Contoh dimuat sebagai tagihan baru.")
+  } else if (act === "open-bill") {
+    openBill(el.dataset.id)
+  } else if (act === "dup-bill") {
+    duplicateBill(el.dataset.id)
+  } else if (act === "del-bill") {
+    deleteBill(el.dataset.id)
+  } else if (act === "del-person") {
+    const p = state.people.find(x => x.id === el.dataset.id)
+    if (!p) return
+    snapshot(`${p.name} dihapus`)
+    state.people = state.people.filter(x => x.id !== el.dataset.id)
+    if (state.payer === el.dataset.id) state.payer = state.people[0] ? state.people[0].id : ""
+    changed(true)
+  } else if (act === "add-item") {
+    const item = { id: uid(), name: "", price: 0, qty: 1, who: state.people.map(p => p.id) }
+    state.items.push(item)
+    changed(true)
+    document.querySelector(`[data-item="${item.id}"] .name`).focus()
+  } else if (act === "del-item" && it) {
+    snapshot(`${it.name || "Pesanan"} dihapus`)
+    state.items = state.items.filter(x => x !== it)
+    changed(true)
+  } else if (act === "qty" && it) {
+    it.qty = Math.max(1, Math.min(99, it.qty + Number(el.dataset.step)))
+    changed(true)
+  } else if (act === "toggle" && it) {
+    const pid = el.dataset.person
+    it.who = it.who.includes(pid) ? it.who.filter(x => x !== pid) : [...it.who, pid]
+    changed(true)
+  } else if (act === "all" && it) {
+    const allOn = state.people.every(p => it.who.includes(p.id))
+    it.who = allOn ? [] : state.people.map(p => p.id)
+    changed(true)
+  } else if (act === "preset") {
+    state[el.dataset.key] = Number(el.dataset.value)
+    renderCharges()
+    changed(false)
+  } else if (act === "scan") {
+    $("#scanInput").click()
+  } else if (act === "copy") {
+    if (window.PatunganAndroid) {
+      try {
+        window.PatunganAndroid.share(summaryText())
+      } catch {
+        toast("Gagal membuka menu bagikan. Coba lagi.")
+      }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(summaryText())
+      toast("Ringkasan disalin. Tinggal tempel di grup WhatsApp.")
+    } catch {
+      toast("Browser menolak menyalin. Coba lagi.")
+    }
+  }
+})
+
+$("#toastBtn").addEventListener("click", () => {
+  const fn = undoFn
+  undoFn = null
+  $("#toast").classList.remove("show")
+  if (fn) fn()
+})
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeHistory()
+})
+
+document.addEventListener("input", e => {
+  const t = e.target
+  if (t.id === "historySearch") {
+    renderHistory()
+    return
+  }
+  if (t.dataset.field) {
+    const it = state.items.find(x => x.id === t.dataset.id)
+    if (!it) return
+    if (t.dataset.field === "name") it.name = t.value
+    if (t.dataset.field === "price") {
+      it.price = digits(t.value)
+      const caret = t.value.length - t.selectionStart
+      t.value = thousands(it.price)
+      const pos = Math.max(0, t.value.length - caret)
+      t.setSelectionRange(pos, pos)
+      const none = !state.people.some(p => it.who.includes(p.id))
+      t.closest(".item").classList.toggle("alert", none && it.price > 0 && state.people.length > 0)
+      updateItemSum(it)
+    }
+    changed(false)
+  } else if (t.id === "title") {
+    state.title = t.value
+    state.sample = false
+    save()
+  } else if (["discount", "service", "tax", "other"].includes(t.id)) {
+    if (t.id === "discount") state.discount.value = state.discount.type === "pct" ? decimal(t.value) : digits(t.value)
+    if (t.id === "service") state.service = decimal(t.value)
+    if (t.id === "tax") state.tax = decimal(t.value)
+    if (t.id === "other") state.other = digits(t.value)
+    if ((t.id === "discount" && state.discount.type === "amount") || t.id === "other") t.value = thousands(digits(t.value))
+    if (t.id === "service" || t.id === "tax") renderPresets()
+    changed(false)
+  }
+})
+
+const PROMPT = `Kamu membaca foto struk restoran atau belanja dari Indonesia.
+Balas HANYA dengan JSON tanpa teks lain, dengan bentuk persis:
+{"readable": boolean, "title": string atau null, "items": [{"name": string, "qty": integer, "unitPrice": integer}], "discount": integer, "servicePercent": number, "taxPercent": number, "otherFees": integer, "total": integer atau null}
+Aturan:
+- Semua nilai uang dalam rupiah sebagai angka bulat tanpa titik atau koma, misalnya 38000.
+- unitPrice adalah harga per satuan. Kalau struk hanya menulis harga total per baris, bagi dengan qty.
+- Jangan masukkan baris subtotal, total, pajak, servis, diskon, pembayaran, tunai, kembalian, atau poin sebagai item.
+- discount adalah total semua potongan harga dalam rupiah, termasuk diskon per item dan pembulatan ke bawah. Isi 0 kalau tidak ada.
+- servicePercent dan taxPercent adalah persen yang tertulis di struk. Kalau hanya ada nominal, hitung persennya: servis terhadap subtotal setelah diskon, pajak terhadap subtotal setelah diskon ditambah servis. Isi 0 kalau tidak ada.
+- otherFees untuk biaya lain seperti ongkir, biaya kemasan, atau pembulatan ke atas. Isi 0 kalau tidak ada.
+- title adalah nama tempat makan atau toko kalau terbaca.
+- total adalah total akhir yang harus dibayar menurut struk.
+- readable bernilai false kalau gambar bukan struk atau tulisannya tidak terbaca.`
+
+let sampleFn = null
+
+function setScan(text, kind) {
+  const el = $("#scanStatus")
+  el.hidden = !text
+  el.textContent = text || ""
+  el.className = "scan-status" + (kind ? " " + kind : "")
+}
+
+async function shrink(file) {
+  const url = URL.createObjectURL(file)
+  try {
+    const img = await new Promise((res, rej) => {
+      const i = new Image()
+      i.onload = () => res(i)
+      i.onerror = rej
+      i.src = url
+    })
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight))
+    const c = document.createElement("canvas")
+    c.width = Math.round(img.naturalWidth * k)
+    c.height = Math.round(img.naturalHeight * k)
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height)
+    return await new Promise(res => c.toBlob(res, "image/jpeg", 0.85))
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+
+function cleanScan(v) {
+  if (!v || typeof v !== "object" || v.readable === false || !Array.isArray(v.items)) return null
+  const int = x => Math.max(0, Math.round(typeof x === "string" ? Number(x.replace(/[^\d]/g, "")) || 0 : Number(x) || 0))
+  const pctOf = x => Math.round(decimal(x) * 100) / 100
+  const items = v.items
+    .map(it => ({ name: String((it && it.name) || "").trim().slice(0, 40), qty: Math.min(99, Math.max(1, int(it && it.qty) || 1)), price: int(it && it.unitPrice) }))
+    .filter(it => it.name && it.price > 0)
+    .slice(0, 60)
+  if (!items.length) return null
+  return {
+    title: typeof v.title === "string" ? v.title.trim().slice(0, 40) : "",
+    items,
+    discount: int(v.discount),
+    service: pctOf(v.servicePercent),
+    tax: pctOf(v.taxPercent),
+    other: int(v.otherFees),
+    total: int(v.total)
+  }
+}
+
+function scannedTotal(r) {
+  const sub = r.items.reduce((a, it) => a + it.price * it.qty, 0)
+  const after = sub - Math.min(r.discount, sub)
+  const service = after * r.service / 100
+  return Math.round(after + service + (after + service) * r.tax / 100 + r.other)
+}
+
+async function scan(file) {
+  if (!sampleFn || !file) return
+  $("#scanBtn").disabled = true
+  setScan("Claude sedang membaca struk, biasanya 10–30 detik…", "busy")
+  try {
+    let blob = file
+    try {
+      blob = (await shrink(file)) || file
+    } catch {}
+    const value = await sampleFn.json(PROMPT, { images: [blob], modelTier: "default" })
+    const r = cleanScan(value)
+    if (!r) {
+      setScan("Struknya belum terbaca. Coba foto lebih dekat, lurus, dan di tempat terang.", "bad")
+      return
+    }
+    snapshot("Pesanan diisi dari foto struk")
+    const all = state.people.map(p => p.id)
+    state.items = r.items.map(it => ({ id: uid(), name: it.name, price: it.price, qty: it.qty, who: [...all] }))
+    state.discount = { type: "amount", value: r.discount }
+    state.service = r.service
+    state.tax = r.tax
+    state.other = r.other
+    if (r.title) state.title = r.title
+    state.sample = false
+    save()
+    renderAll()
+    const ours = scannedTotal(r)
+    const off = r.total && Math.abs(ours - r.total) > Math.max(500, r.total * 0.01)
+    const next = state.people.length ? "Sekarang tandai siapa makan apa." : "Sekarang tambahkan siapa saja yang ikut di langkah 1."
+    setScan(off
+      ? `Terbaca ${r.items.length} pesanan, tapi hasil hitungnya ${rp(ours)} sedangkan total di struk ${rp(r.total)}. Cek lagi harga, diskon, atau pajaknya.`
+      : `Terbaca ${r.items.length} pesanan${r.total ? `, total ${rp(r.total)} cocok dengan struk` : ""}. ${next}`, off ? "bad" : "")
+  } catch (err) {
+    if (err && err.code === "not_granted") {
+      $("#scan").hidden = true
+      setScan("")
+    } else if (err && err.code === "rate_limited") {
+      setScan("Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.", "bad")
+    } else {
+      setScan("Struknya belum terbaca. Coba foto lebih dekat, lurus, dan di tempat terang.", "bad")
+    }
+  } finally {
+    $("#scanBtn").disabled = false
+    $("#scanInput").value = ""
+  }
+}
+
+let scanReady = false
+function initScan() {
+  if (scanReady || !window.claude || typeof window.claude.use !== "function") return
+  scanReady = true
+  window.claude.use("sample").then(async s => {
+    if (!s) return
+    try {
+      const lim = await s.limits()
+      if (!lim || !lim.images) return
+    } catch {
+      return
+    }
+    sampleFn = s
+    $("#scan").hidden = false
+  }).catch(() => {})
+}
+
+function drawIcon() {
+  const c = document.createElement("canvas")
+  c.width = 256
+  c.height = 256
+  const g = c.getContext("2d")
+  g.fillStyle = "#ff5a3c"
+  g.beginPath()
+  g.roundRect(8, 8, 240, 240, 56)
+  g.fill()
+  g.fillStyle = "#fffdf7"
+  g.beginPath()
+  g.moveTo(70, 42)
+  g.lineTo(186, 42)
+  g.lineTo(186, 200)
+  let up = true
+  for (let x = 186; x > 70; x -= 14.5) {
+    g.lineTo(x - 7.25, up ? 214 : 200)
+    g.lineTo(x - 14.5, 200)
+    up = !up
+  }
+  g.closePath()
+  g.fill()
+  const bar = (x, y, w, h, color) => {
+    g.fillStyle = color
+    g.beginPath()
+    g.roundRect(x, y, w, h, h / 2)
+    g.fill()
+  }
+  bar(90, 66, 76, 13, "#1d2433")
+  bar(90, 96, 48, 10, "#d9dbe1")
+  bar(146, 96, 20, 10, "#1d2433")
+  bar(90, 118, 56, 10, "#d9dbe1")
+  bar(150, 118, 16, 10, "#1d2433")
+  bar(90, 150, 76, 18, "#eceae4")
+  bar(90, 150, 30, 18, "#ff5a3c")
+  g.fillStyle = "#2f6fed"
+  g.fillRect(118, 150, 22, 18)
+  bar(136, 150, 30, 18, "#0e9f6e")
+  return c.toDataURL("image/png")
+}
+
+let desktopReady = false
+function initDesktop() {
+  if (desktopReady || !window.claude || typeof window.claude.use !== "function") return
+  desktopReady = true
+  window.claude.use("desktop").then(async d => {
+    if (!d) return
+    if (d.app && d.app.dock) d.app.dock.setIcon(drawIcon()).catch(() => {})
+    if (!d.install) return
+    const st = await d.install.state().catch(() => "unavailable")
+    if (st !== "available") return
+    const btn = $("#installBtn")
+    btn.hidden = false
+    btn.addEventListener("click", async () => {
+      const r = await d.install.request().catch(() => "failed")
+      if (r === "installed") {
+        btn.hidden = true
+        toast("Patungan sedang dipasang sebagai aplikasi.")
+      } else if (r === "failed" || r === "unavailable") {
+        toast("Belum bisa dipasang. Coba lewat menu artifact di aplikasi Claude.")
+      }
+    })
+  }).catch(() => {})
+}
+
+async function checkUpdate() {
+  const A = window.PatunganAndroid
+  if (!A || typeof A.repo !== "function") return
+  try {
+    const repo = String(A.repo() || "")
+    const current = Number(A.versionCode()) || 0
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+    if (!res.ok) return
+    const rel = await res.json()
+    const latest = Number(String(rel.tag_name || "").replace(/\D/g, "")) || 0
+    const apk = (rel.assets || []).find(a => /\.apk$/i.test(a.name || ""))
+    if (!apk || latest <= current || !String(apk.browser_download_url).startsWith("https://")) return
+    $("#updateLink").href = apk.browser_download_url
+    $("#update").hidden = false
+  } catch {}
+}
+
+function initPlatform() {
+  initScan()
+  initDesktop()
+  initCloud()
+}
+
+document.addEventListener("change", e => {
+  if (e.target.id === "scanInput") {
+    scan(e.target.files && e.target.files[0])
+    return
+  }
+  if (e.target.id === "discountType") {
+    state.discount = { type: e.target.value, value: 0 }
+    renderCharges()
+    changed(false)
+  } else if (e.target.id === "payer") {
+    state.payer = e.target.value
+    changed(false)
+  }
+})
+
+if ("IntersectionObserver" in window) {
+  const barObserver = new IntersectionObserver(entries => {
+    $("#bar").classList.toggle("hide", entries[0].isIntersecting)
+  }, { threshold: 0.15 })
+  barObserver.observe($("#hasil"))
+}
+
+persist()
+renderAll()
+setSync("local")
+initPlatform()
+window.addEventListener("load", initPlatform)
+checkUpdate()
+}
+</script>
+</body>
+</html>

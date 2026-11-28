@@ -1,0 +1,48 @@
+plugins {
+    id "com.android.application"
+}
+
+def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+def repoName = System.getenv("GITHUB_REPOSITORY") ?: ""
+
+android {
+    namespace "id.patungan.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "id.patungan.app"
+        minSdk 24
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.${runNumber}"
+        resValue "string", "github_repo", repoName
+    }
+
+    signingConfigs {
+        patungan {
+            storeFile file("patungan.keystore")
+            storePassword "patungan123"
+            keyAlias "patungan"
+            keyPassword "patungan123"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.patungan
+        }
+        debug {
+            signingConfig signingConfigs.patungan
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}
